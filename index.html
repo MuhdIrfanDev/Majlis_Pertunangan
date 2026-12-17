@@ -47,6 +47,34 @@ section{animation:rise linear both;animation-timeline:view();animation-range:ent
 .mute{position:fixed;z-index:4;right:calc(16px + env(safe-area-inset-right,0px));bottom:calc(16px + env(safe-area-inset-bottom,0px));width:48px;height:48px;border-radius:50%;background:var(--rose);font-size:20px;box-shadow:0 6px 18px rgba(100,70,25,.3)}
 .mute:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
 @media (prefers-reduced-motion:reduce){.cover{transition:none}}
+/* Satu skrin: kad disusun padat, kemudian diskalakan supaya muat */
+html,body{height:100%;overflow:hidden}
+body{padding-block:0;position:relative;box-sizing:border-box}
+.card{position:absolute;left:50%;top:50%;margin:0;max-width:none;width:400px;box-sizing:border-box;display:block;padding:38px 22px 20px;border-radius:120px 120px 20px 20px;transform:translate(-50%,-50%) scale(var(--k,.7));line-height:1.35}
+.card::before{inset:6px;border-radius:115px 115px 15px 15px}
+.card section{gap:5px;animation:none;margin-top:11px;break-inside:avoid}
+.card section:first-child{margin-top:0}
+.card.lebar{column-count:2;column-gap:32px;padding:34px 34px 24px;border-radius:44px}
+.card.lebar::before{border-radius:38px}
+.card .bloom{font-size:21px}
+.card h1{font-size:50px;line-height:1}
+.card h1 span{display:inline}
+.card h2{font-size:17px}
+.card .ar{font-size:19px;line-height:1.5}
+.card p{font-size:15px}
+.card .eyebrow{font-size:10px}
+.card .ayat{font-size:13.5px}
+.card .small{font-size:10px}
+.card .nama{font-size:15.5px}
+.card .amp{font-size:27px;line-height:.8}
+.card .cincin{width:96px}
+.card .detail div{padding:5px 0}
+.card .detail b{font-size:9px}
+.card .detail span{font-size:17px}
+.card .btn{font-size:12px;padding:8px 18px}
+.card .count div{padding:7px 2px 5px;border-radius:24px 24px 9px 9px}
+.card .count b{font-size:21px}
+.card .count small{font-size:8px}
 </style>
 <canvas id="petals" aria-hidden="true"></canvas>
 <div class="cover" id="cover">
@@ -124,4 +152,11 @@ function ikon(){const on=!au.paused&&!au.muted;mb.textContent=on?'🔊':'🔇';m
 $('buka').onclick=()=>{$('cover').classList.add('buka');mb.hidden=false;au.play().then(ikon,ikon)};
 mb.onclick=()=>{if(au.paused){au.muted=false;au.play().then(ikon,ikon)}else{au.muted=!au.muted;ikon()}};
 document.addEventListener('visibilitychange',()=>{if(document.hidden)au.muted=true;ikon()});
+const kad=document.querySelector('.card');
+function muat(){const W=document.documentElement.clientWidth-16,H=document.body.clientHeight-12;let b={k:0,w:400,l:false};
+for(let w=320;w<=960;w+=20){const l=w>=660;kad.classList.toggle('lebar',l);kad.style.width=w+'px';
+const k=Math.min(W/w,H/kad.offsetHeight,1.5);if(k>b.k)b={k,w,l}}
+kad.classList.toggle('lebar',b.l);kad.style.width=b.w+'px';kad.style.setProperty('--k',b.k)}
+muat();addEventListener('resize',muat);addEventListener('load',muat);document.fonts&&document.fonts.ready.then(muat);
+new ResizeObserver(muat).observe(document.body);
 </script>
