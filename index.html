@@ -53,8 +53,22 @@ body{padding-block:0;position:relative;box-sizing:border-box}
 .card{position:absolute;left:50%;top:50%;margin:0;max-width:none;width:400px;box-sizing:border-box;display:block;padding:38px 22px 20px;border-radius:120px 120px 20px 20px;transform:translate(-50%,-50%) scale(var(--k,.7));line-height:1.35}
 .card::before{inset:6px;border-radius:115px 115px 15px 15px}
 .card section{gap:5px;animation:none;margin-top:11px;break-inside:avoid}
-.card section:first-child{margin-top:0}
-.card.lebar{column-count:2;column-gap:32px;padding:34px 34px 24px;border-radius:44px}
+.card .kiri>section:first-child{margin-top:0}
+.kiri,.kanan{display:contents}
+.card.lebar{display:grid;grid-template-columns:1fr 1fr;column-gap:36px;padding:34px 34px 24px;border-radius:44px}
+.lebar .kiri,.lebar .kanan{display:flex;flex-direction:column;gap:11px;min-width:0}
+.lebar .kanan{justify-content:center;gap:20px}
+.lebar .card section,.lebar section{margin-top:0}
+.lebar .kanan p{font-size:18px}
+.lebar .kanan .detail span{font-size:22px}
+.lebar .kanan .detail b{font-size:10px}
+.lebar .kanan .detail div{padding:9px 0}
+.lebar .kanan .btn{font-size:14px;padding:11px 24px}
+.lebar .kanan .count b{font-size:28px}
+.lebar .kanan .count small{font-size:10px}
+.lebar .kanan .count div{padding:11px 2px 8px}
+.lebar .kanan .eyebrow{font-size:11px}
+.lebar .kanan .bloom{font-size:30px}
 .card.lebar::before{border-radius:38px}
 .card .bloom{font-size:21px}
 .card h1{font-size:50px;line-height:1}
@@ -86,6 +100,7 @@ body{padding-block:0;position:relative;box-sizing:border-box}
 <button class="mute" id="mute" type="button" hidden aria-label="Senyapkan lagu">🔊</button>
 <audio id="lagu" src="lagu.mp3" loop preload="auto"></audio>
 <main class="card">
+<div class="kiri">
 <section>
   <div class="bloom" aria-hidden="true">🌸🌷🌼</div>
   <p class="eyebrow">Jemputan Majlis Pertunangan</p>
@@ -108,6 +123,8 @@ body{padding-block:0;position:relative;box-sizing:border-box}
   <p class="ayat">“Dan di antara tanda-tanda kebesaran-Nya ialah Dia menciptakan untuk kamu pasangan hidup daripada jenis kamu sendiri, supaya kamu memperoleh ketenangan bersamanya, dan dijadikan-Nya di antara kamu rasa kasih sayang (mawaddah) dan belas kasihan (rahmah).”</p>
   <p class="small">Surah Ar-Rum, 30:21</p>
 </section>
+</div>
+<div class="kanan">
 <section>
   <p>yang akan berlangsung seperti ketetapan berikut</p>
   <div class="detail">
@@ -130,6 +147,7 @@ body{padding-block:0;position:relative;box-sizing:border-box}
   <p>Sekian, terima kasih. 🩷</p>
   <div class="bloom" aria-hidden="true">🌺🌻🌹</div>
 </section>
+</div>
 </main>
 <script>
 const T=Date.parse('2027-01-09T14:00:00+08:00'),$=i=>document.getElementById(i);
